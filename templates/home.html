@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ settings.logo_text|default:"Музыкальная школа им. С. Бекмуратова" }} — официальный сайт{% endblock %}
+
+{% block meta_description %}{{ settings.subtitle|default:"Музыкальная школа им. С. Бекмуратова — обучение музыке: фортепиано, вокал, гитара, скрипка. Запишитесь на пробное занятие!" }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="{% if settings.hero_image %}background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), url('{{ settings.hero_image.url }}'); background-size: cover; background-position: center; background-attachment: fixed;{% endif %}">
+    <div class="hero-content">
+        <div class="container">
+            <h1>{{ settings.title|default:"Музыкальная школа им. С. Бекмуратова" }}</h1>
+            <p>{{ settings.subtitle|default:"Откройте мир музыки вместе с нами" }}</p>
+            <a href="{% url 'contacts' %}?type=trial_lesson" class="btn btn-primary btn-lg">Записаться на пробное занятие</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 fade-in">
+                <div class="section-title text-start">
+                    <h2>{{ settings.about_title|default:"О нашей школе" }}</h2>
+                </div>
+<h5>Как начать учиться</h5>
+<ol class="st">
+<li><a class="go" href="{% url 'contacts' %}">Запишитесь на пробное занятие <i class="fas fa-arrow-right"></i></a></li>
+<li><a class="go" href="{% url 'departments' %}">Выберите инструмент, который вам по душе <i class="fas fa-arrow-right"></i></a></li>
+<li><a class="go" href="{% url 'contacts' %}">Начните постоянные занятия с педагогом <i class="fas fa-arrow-right"></i></a></li>
+</ol>
+
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-music fa-2x text-primary me-3"></i>
+                            <div>
+                                <h5>Разные направления</h5>
+                                <p class="mb-0">Классическая и современная музыка</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-users fa-2x text-primary me-3"></i>
+                            <div>
+                                <h5>Опытные педагоги</h5>
+                                <p class="mb-0">Профессиональные музыканты</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-in">
+                <div class="ph"><span><b style="font-size:4rem">♫</b>Фото школы</span>{% if settings.about_image %}<img src="{{ settings.about_image.url }}" alt="О школе" onerror="this.remove()">{% endif %}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Departments Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Наши отделения</h2>
+            <p>Выберите направление, которое вам интересно</p>
+        </div>
+        <div class="row">
+            {% for department in departments %}
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="card department-card h-100">
+                    {% if department.icon %}
+                        <img src="{{ department.icon.url }}" alt="{{ department.name }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <i class="fas fa-music"></i>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ department.name }}</h5>
+                        <p class="card-text">{{ department.description|default:"Изучайте основы музыкального искусства под руководством опытных педагогов." }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-4">
+                Информация о направлениях скоро появится.
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'departments' %}" class="btn btn-outline-primary btn-lg">Все отделения</a>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Ближайшие мероприятия</h2>
+            <p>Не пропустите наши концерты и мероприятия</p>
+        </div>
+        <div class="row">
+            {% for event in events|slice:":3" %}
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="card event-card h-100"{% if event.image %} style="background:linear-gradient(rgba(44,62,80,.7),rgba(231,76,60,.7)),url('{{ event.image.url }}') center/cover !important"{% endif %}>
+                    <div class="event-date">{{ event.day }} {{ event.month }}</div>
+                    <h5 class="card-title">{{ event.title }}</h5>
+                    <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>{{ event.location }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-4">
+                Мероприятия скоро появятся в афише.
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'events' %}" class="btn btn-outline-primary btn-lg">Все мероприятия</a>
+        </div>
+    </div>
+</section>
+
+<!-- Teachers Preview Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Наши преподаватели</h2>
+            <p>Профессиональные музыканты с многолетним опытом</p>
+        </div>
+        <div class="row">
+            {% for teacher in teachers|slice:":3" %}
+            <div class="col-md-4 mb-4 fade-in">
+                <div class="card teacher-card h-100">
+                    {% if teacher.photo %}
+                        <img src="{{ teacher.photo.url }}" alt="{{ teacher.full_name }}" class="rounded-circle">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="{{ teacher.full_name }}" class="rounded-circle">
+                    {% endif %}
+                    <h5 class="card-title">{{ teacher.full_name }}</h5>
+                    <p class="text-primary">{{ teacher.specialty }}</p>
+                    <p class="card-text">{{ teacher.experience|default:"Опытный преподаватель" }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-4">
+                Информация о преподавателях скоро появится.
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'teachers' %}" class="btn btn-outline-primary btn-lg">Все преподаватели</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section bg-primary text-white">
+    <div class="container text-center">
+        <div class="fade-in">
+            <h2 class="mb-4">Начните свой путь в музыке сегодня!</h2>
+            <p class="lead mb-4">Запишитесь на пробное занятие или сразу на постоянные занятия</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap mb-3">
+                <a href="{% url 'contacts' %}?type=trial_lesson" class="btn btn-light btn-lg">Пробное занятие</a>
+                <a href="{% url 'contacts' %}?type=real_enrollment" class="btn btn-outline-light btn-lg">Записаться на занятия</a>
+            </div>
+            <a href="{% url 'departments' %}" class="btn btn-outline-light btn-lg">Выбрать направление</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

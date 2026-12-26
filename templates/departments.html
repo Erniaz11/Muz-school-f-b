@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Отделения - Музыкальная школа{% endblock %}
+
+{% block content %}
+<section class="hero" style="height: 50vh;">
+    <div class="hero-content">
+        <h1>Отделения</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            {% for department in departments %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if department.icon %}<img src="{{ department.icon.url }}" class="card-img-top" alt="{{ department.name }}">{% endif %}
+                    <div class="card-body">
+                        <h3 class="card-title">{{ department.name }}</h3>
+                        {{ department.description|safe }}
+                        <a href="{% url 'contacts' %}" class="btn btn-primary mt-3">Записаться</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">Список отделений появится после заполнения администрацией.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

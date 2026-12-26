@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Наши учителя - Музыкальная школа{% endblock %}
+
+{% block content %}
+<section class="hero" style="height: 50vh;">
+    <div class="hero-content">
+        <h1>Наши учителя</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="row">
+            {% for teacher in teachers %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if teacher.photo %}<img src="{{ teacher.photo.url }}" class="card-img-top" alt="{{ teacher.full_name }}">{% endif %}
+                    <div class="card-body">
+                        <h3 class="card-title">{{ teacher.full_name }}</h3>
+                        <p><strong>{{ teacher.specialty }}</strong></p>
+                        {% if teacher.experience %}<p>{{ teacher.experience }}</p>{% endif %}
+                        {{ teacher.description|safe }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">Информация о преподавателях появится после заполнения администрацией.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Наши награды - Музыкальная школа{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), {% if settings.rewards_background %}url('{{ settings.rewards_background.url }}'){% else %}url('https://images.unsplash.com/photo-1516280440614-37939bbacd24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'){% endif %}; background-size: cover; background-position: center;">
+    <div class="hero-content">
+        <div class="container">
+            <h1>Наши достижения</h1>
+            <p>Гордимся наградами и успехами наших учеников и преподавателей</p>
+        </div>
+    </div>
+</section>
+
+<!-- Awards Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Награды и достижения</h2>
+            <p>Наши успехи в конкурсах и фестивалях</p>
+        </div>
+        
+        <div class="row">
+            {% for reward in rewards %}
+            <div class="col-lg-3 col-md-6 mb-4 fade-in">
+                <div class="card reward-card h-100">
+                    {% if reward.image %}
+                        <div class="pf"><span><b>♫</b>Фото</span><img onerror="this.remove()" src="{{ reward.image.url }}" alt="{{ reward.title }}" class="card-img-top"></div>
+                    {% else %}
+                        <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);">
+                            <i class="fas fa-trophy fa-4x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ reward.title }}</h5>
+                        {% if reward.description %}
+                            <p class="card-text">{{ reward.description|truncatewords:15 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-4">
+                Информация о наградах скоро появится.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- CTA Section -->
+<section class="section bg-primary text-white">
+    <div class="container text-center">
+        <div class="fade-in">
+            <h2 class="mb-4">Хотите стать частью наших успехов?</h2>
+            <p class="lead mb-4">Присоединяйтесь к нашей музыкальной семье</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'contacts' %}?type=trial_lesson" class="btn btn-light btn-lg">Пробное занятие</a>
+                <a href="{% url 'contacts' %}?type=real_enrollment" class="btn btn-outline-light btn-lg">Записаться на занятия</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

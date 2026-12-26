@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - Музыкальная школа{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="height: 60vh; background: linear-gradient(135deg, rgba(44, 62, 80, 0.8), rgba(231, 76, 60, 0.8)), {% if settings.contacts_background %}url('{{ settings.contacts_background.url }}'){% else %}url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'){% endif %}; background-size: cover; background-position: center;">
+    <div class="hero-content">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами для записи на пробное занятие</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2>Свяжитесь с нами</h2>
+            <p>Мы будем рады ответить на ваши вопросы</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4 fade-in">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Форма заявки</h4>
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="name" class="form-label">ФИО *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Телефон *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="instrument" class="form-label">Инструмент/Отделение</label>
+                                <select class="form-select" id="instrument" name="instrument">
+                                    <option value="">Выберите направление...</option>
+                                    {% for department in departments %}
+                                        <option value="{{ department.name }}">{{ department.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="age" class="form-label">Возраст ученика</label>
+                                <input type="number" class="form-control" id="age" name="age" min="4" max="100">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Выберите тип записи *</label>
+                                <div class="application-type-options">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="application_type" id="type_trial" value="trial_lesson" {% if application_type == 'trial_lesson' %}checked{% endif %} required>
+                                        <label class="form-check-label" for="type_trial">
+                                            <strong>Пробное занятие</strong>
+                                            <small class="d-block text-muted">Первое занятие с преподавателем</small>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="application_type" id="type_consultation" value="free_consultation" {% if application_type == 'free_consultation' %}checked{% endif %}>
+                                        <label class="form-check-label" for="type_consultation">
+                                            <strong>Бесплатная консультация</strong>
+                                            <small class="d-block text-muted">Получить совет о выборе направления</small>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="application_type" id="type_real" value="real_enrollment" {% if application_type == 'real_enrollment' %}checked{% endif %}>
+                                        <label class="form-check-label" for="type_real">
+                                            <strong>Реальная запись</strong>
+                                            <small class="d-block text-muted">Записаться на постоянные занятия</small>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="application_type" id="type_event" value="event_registration" {% if application_type == 'event_registration' %}checked{% endif %}>
+                                        <label class="form-check-label" for="type_event">
+                                            <strong>Запись на мероприятие</strong>
+                                            <small class="d-block text-muted">Посетить концерт или выступление</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Комментарий</label>
+                                <textarea class="form-control" id="message" name="message" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4 fade-in">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Контактная информация</h4>
+                        
+                        {% if settings.address %}
+                            <div class="mb-4">
+                                <h6><i class="fas fa-map-marker-alt me-2"></i>Адрес</h6>
+                                <p>{{ settings.address }}</p>
+                            </div>
+                        {% else %}
+                            <div class="mb-4">
+                                <h6><i class="fas fa-map-marker-alt me-2"></i>Адрес</h6>
+                                <p>г. Бишкек, ул. Ленинградская, 123</p>
+                            </div>
+                        {% endif %}
+                        
+                        {% if settings.phone %}
+                            <div class="mb-4">
+                                <h6><i class="fas fa-phone me-2"></i>Телефон</h6>
+                                <p>{{ settings.phone }}</p>
+                            </div>
+                        {% else %}
+                            <div class="mb-4">
+                                <h6><i class="fas fa-phone me-2"></i>Телефон</h6>
+                                <p>+996 (312) 123-456</p>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="mb-4">
+                            <h6><i class="fas fa-clock me-2"></i>Время работы</h6>
+                            <p>Пн-сб: 8:00 - 18:00<br>
+                            <br>
+                            </p>
+                        </div>
+                        
+                        {% if settings.instagram_url %}
+                            <div class="mb-4">
+                                <h6><i class="fab fa-instagram me-2"></i>Мы в Instagram</h6>
+                                <a href="{{ settings.instagram_url }}" class="btn btn-outline-primary btn-sm">Подписаться</a>
+                            </div>
+                        {% endif %}
+                        {% if settings.facebook_url %}
+                            <div class="mb-4">
+                                <h6><i class="fab fa-facebook me-2"></i>Мы в Facebook</h6>
+                                <a href="{{ settings.facebook_url }}" class="btn btn-outline-primary btn-sm">Подписаться</a>
+                            </div>
+                        {% endif %}
+                        {% if settings.map_embed_code %}
+                            <div class="mb-4">
+                                <h6><i class="fas fa-map-marked-alt me-2"></i>Карта</h6>
+                                <div class="ratio ratio-16x9">
+                                    {{ settings.map_embed_code|safe }}
+<a class="go mt-3" style="animation:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=40.52916519,72.79502084">Открыть в Google Картах</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="section bg-primary text-white">
+    <div class="container text-center">
+        <div class="fade-in">
+            <h2 class="mb-4">Готовы начать музыкальное путешествие?</h2>
+            <p class="lead mb-4">Запишитесь на пробное занятие или сразу на постоянные занятия</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'contacts' %}?type=trial_lesson" class="btn btn-light btn-lg">Записаться на пробное занятие</a>
+                <a href="{% url 'contacts' %}?type=real_enrollment" class="btn btn-outline-light btn-lg">Записаться на занятия</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Получить тип заявки из URL параметра
+    const urlParams = new URLSearchParams(window.location.search);
+    const applicationType = urlParams.get('type') || 'trial_lesson';
+    
+    // Установить значение в radio кнопку
+    const radioButton = document.querySelector(`input[name="application_type"][value="${applicationType}"]`);
+    if (radioButton) {
+        radioButton.checked = true;
+    }
+    
+    // Smooth scroll to form
+    const ctaButton = document.querySelector('a[href="#application-form"]');
+    if (ctaButton) {
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('form').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+    
+    // Form validation
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            if (!name || !phone) {
+                e.preventDefault();
+                alert('Пожалуйста, заполните обязательные поля');
+                return false;
+            }
+            
+            // Simple phone validation
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            if (!phoneRegex.test(phone)) {
+                e.preventDefault();
+                alert('Пожалуйста, введите корректный номер телефона');
+                return false;
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.application-type-options {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.application-type-options .form-check {
+    padding: 12px 0;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.application-type-options .form-check:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.application-type-options .form-check-input {
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.3em;
+    cursor: pointer;
+}
+
+.application-type-options .form-check-label {
+    margin-left: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.application-type-options .form-check-input:checked ~ .form-check-label {
+    color: #e74c3c;
+    font-weight: 600;
+}
+</style>
+
+{% endblock %}
