@@ -206,11 +206,7 @@ if any(cloudinary_values) and not all(cloudinary_values):
         'Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET together.'
     )
 
-if not DEBUG and 'test' not in sys.argv and not all(cloudinary_values):
-    raise ImproperlyConfigured(
-        'Set all Cloudinary credentials in production to persist uploaded media.'
-    )
-
+# Without Cloudinary, uploaded media uses Render's ephemeral filesystem.
 if all(cloudinary_values):
     STORAGES = {
         "default": {
