@@ -227,6 +227,8 @@ else:
     }
 
 # --- Настройки CKEditor ---
+WHITENOISE_MANIFEST_STRICT = False
+
 CKEDITOR_UPLOAD_PATH = "uploads/"
 CKEDITOR_IMAGE_BACKEND = "pillow"
 
